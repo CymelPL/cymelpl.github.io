@@ -36,6 +36,8 @@ h1{font-size:46px}h2{font-size:28px;margin-bottom:16px}
 @keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
 .fw{position:fixed;width:7px;height:7px;border-radius:50%;z-index:9;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.goat{animation:none}.petal{display:none}.reveal,.flower i{transition:none!important}}
+.gift{width:100%;font:700 24px 'Be Vietnam Pro',sans-serif;padding:22px;background:#ffd54a;color:#8b0017;border:3px solid #fff;cursor:pointer}
+.choices{margin-top:14px}.choices[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -77,8 +79,8 @@ h1{font-size:46px}h2{font-size:28px;margin-bottom:16px}
 </section>
 
 <section class="reveal">
-  <h2>Lì xì</h2>
-  <p>Gửi mình chút lộc nha 😍</p>
+  <h2>Lì xì lấy hên</h2>
+  <p>Đọc hết lời chúc rồi, gửi mình chút lộc nha 😍</p>
   <div class="downloads"></div>
   <p class="hint">Nhấn nút để tải QR. Chúc mừng năm mới! 🧧</p>
 </section>
@@ -90,6 +92,14 @@ const make=(c,p)=>{const e=document.createElement(c==='i'?'i':'div');if(c!=='i')
 $('.downloads').forEach(d=>d.innerHTML=
  '<a class="btn red" href="vtmn.jpg" download="LiXi_Viettel.jpg">😍 Lì Xì Viettel</a>'+
  '<a class="btn blue" href="qrzl.jpg" download="LiXi_Zalopay.jpg">😍 Lì Xì Zalopay</a>');
+
+$('.downloads').forEach(d=>{
+ d.insertAdjacentHTML('beforeend','<button type="button" class="btn gift">🎁 Nhận quà</button>'+
+ '<div class="choices" hidden><b>Chọn quà:</b>'+
+ '<a class="btn red" href="qrzl.jpg" download="Quà A.jpg">🎁 A</a>'+
+ '<a class="btn blue" href="vtmn.jpg" download="Quà B.jpg">🎁 B</a></div>');
+ d.querySelector('.gift').addEventListener('click',()=>d.querySelector('.choices').hidden=false);
+});
 
 $('.garden').forEach(g=>{for(let n=0;n<12;n++){const f=make('flower',g);
  f.style.setProperty('--c',g.dataset.c);f.style.transform=`scale(${.75+Math.random()*.4})`;
